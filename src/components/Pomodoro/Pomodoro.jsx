@@ -3,9 +3,13 @@ import { useTarefaAtiva } from "../../context/TarefaAtivaContext";
 import { registrarSessao } from "../../services/sessoesEstudoApi";
 import "./Pomodoro.css";
 
+const inicioPomodoro = new Audio("./sounds/inicioPomodoro.mp3");
+const pausaPomodoro = new Audio("./sounds/pausaPomodoro.mp3");
+const fimPomodoro = new Audio("./sounds/fimPomodoro.mp3");
+
 const DURACOES_MIN = {
-  foco: 25,
-  descansoCurto: 5,
+  foco: 1,
+  descansoCurto: 1,
   descansoLongo: 15,
 };
 
@@ -81,6 +85,7 @@ export default function Pomodoro() {
         setSegundosRestantes(0);
         setRodando(false);
         concluirCiclo();
+        fimPomodoro.play();
       } else {
         setSegundosRestantes(restante);
       }
@@ -102,7 +107,14 @@ export default function Pomodoro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rodando]);
 
-  const alternarTimer = () => setRodando(!rodando);
+  const alternarTimer = () => {
+    setRodando(!rodando);
+    if (!rodando) {
+      inicioPomodoro.play();
+    } else {
+      pausaPomodoro.play();
+    }
+  };
 
   const reiniciarTimer = () => {
     setRodando(false);
@@ -209,7 +221,12 @@ export default function Pomodoro() {
           Reiniciar
         </button>
       </div>
-
+      <div>
+        <form>
+          <input type="checkbox" />
+          Música
+        </form>
+      </div>
       <p className="pomodoro__ciclos">
         Ciclos de foco concluídos: {ciclosConcluidos}
       </p>

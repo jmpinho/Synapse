@@ -29,8 +29,6 @@ export const db = initializeFirestore(app, {
 // Autenticação (login por e-mail/senha e Google)
 export const auth = getAuth(app);
 
-// Cada usuário tem os próprios dados em usuarios/{uid}/<coleção>.
-// Só é chamado com alguém logado (o App só mostra as páginas após o login).
 function uidAtual() {
   const usuario = auth.currentUser;
   if (!usuario) throw new Error("Nenhum usuário logado.");
