@@ -8,7 +8,7 @@ const pausaPomodoro = new Audio("./sounds/pausaPomodoro.mp3");
 const fimPomodoro = new Audio("./sounds/fimPomodoro.mp3");
 
 const DURACOES_MIN = {
-  foco: 1,
+  foco: 25,
   descansoCurto: 1,
   descansoLongo: 15,
 };
